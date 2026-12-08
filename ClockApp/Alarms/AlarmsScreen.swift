@@ -54,26 +54,31 @@ struct AlarmsScreen: View {
             .navigationTitle("Alarms")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(isEditing ? "Done" : "Edit") {
+                    Button {
                         withAnimation { isEditing.toggle() }
+                    } label: {
+                        Text(isEditing ? "Done" : "Edit")
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 10)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     }
-                    .font(.system(size: 16, weight: .medium))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                 }
+                .hideToolbarGlassBackground()
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         editorAlarm = ClockAlarmItem.new()
                     } label: {
                         Image(systemName: "plus")
-                            .font(.system(size: 19, weight: .medium))
+                            .font(.system(size: 20, weight: .regular))
                             .foregroundStyle(.white)
                             .frame(width: 44, height: 44)
                             .background(Color(uiColor: .tertiarySystemFill), in: Circle())
                     }
                     .accessibilityLabel("Add Alarm")
                 }
+                .hideToolbarGlassBackground()
             }
             .sheet(item: $editorAlarm) { alarm in
                 AlarmEditorView(alarm: alarm) { updated in
