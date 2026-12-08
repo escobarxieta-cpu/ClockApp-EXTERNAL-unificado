@@ -33,6 +33,7 @@ enum SupportPatchLaunch {
 /// URLs recibidas por la app cuando el módulo EXTERNAL todavía no está en pantalla
 /// (por ejemplo al abrir un paquete `.3105` desde Archivos).
 public enum SupportPatchPendingImport {
+    @MainActor
     public static var url: URL?
 }
 
