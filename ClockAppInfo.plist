@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDevelopmentRegion</key>
+	<string>en</string>
+	<!-- Claves heredadas del proyecto EXTERNAL BLZ X (necesarias para su funcionamiento) -->
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>freefiremax</string>
+		<string>freefire</string>
+		<string>com.googleusercontent.apps.753696289953-c71g0mbsqjtrtdgf1ov874fpru7f22g6</string>
+	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.yangjiii.3105.patch-import</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>threeoneosfive</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>Support Patch Package</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.yangjiii.3105.patch-package</string>
+			</array>
+		</dict>
+	</array>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>Support Patch Package</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.yangjiii.3105.patch-package</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>3105</string>
+				</array>
+				<key>public.mime-type</key>
+				<string>application/x-3105-patch</string>
+			</dict>
+		</dict>
+	</array>
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<true/>
+	<key>UIFileSharingEnabled</key>
+	<true/>
+	<key>AppReleaseDisplayVersion</key>
+	<string>1.1.1</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Necesita acceso a las fotos para personalizar el fondo de pantalla.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>Necesita acceso a los documentos.</string>
+</dict>
+</plist>
