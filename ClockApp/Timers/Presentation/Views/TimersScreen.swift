@@ -15,6 +15,7 @@ struct TimersScreen: View {
     @State private var didLoadRecents = false
     @State private var isShowingWhenTimerEndsDialog = false
     @State private var selectedSound: TimerAlertSound = .default
+    @State private var isEditing = false
 
     var body: some View {
         NavigationStack {
@@ -31,11 +32,22 @@ struct TimersScreen: View {
                 }
             }
             .listStyle(.plain)
+            .environment(\.editMode, .constant(isEditing ? .active : .inactive))
             .navigationTitle("Timers")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    EditButton()
+                    Button {
+                        withAnimation { isEditing.toggle() }
+                    } label: {
+                        Text(isEditing ? "Done" : "Edit")
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 10)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
+                    }
                 }
+                .hideToolbarGlassBackground()
             }
         }
         .task {
