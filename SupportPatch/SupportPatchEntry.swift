@@ -14,6 +14,7 @@ import SwiftUI
 import UIKit
 
 /// Arranque único del módulo EXTERNAL (equivalente al `init()` de su `App`).
+@MainActor
 enum SupportPatchLaunch {
     private static var didPrepare = false
 
@@ -49,6 +50,7 @@ public struct SupportPatchRootView: View {
     @State private var updateOffer: AppUpdateChecker.Offer?
     @Environment(\.scenePhase) private var scenePhase
 
+    @MainActor
     public init() {
         SupportPatchLaunch.prepare()
     }
