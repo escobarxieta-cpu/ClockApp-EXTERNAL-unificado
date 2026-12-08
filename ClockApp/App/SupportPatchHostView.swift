@@ -13,7 +13,7 @@ struct SupportPatchHostView: View {
     @Binding var isPresented: Bool
 
     var body: some View {
-        ZStack(alignment: .topLeading) {
+        ZStack(alignment: .topTrailing) {
             SupportPatchRootView()
 
             Button {
@@ -27,7 +27,7 @@ struct SupportPatchHostView: View {
             }
             .buttonStyle(.plain)
             .opacity(0.75)
-            .padding(.leading, 6)
+            .padding(.trailing, 6)
             .padding(.top, 2)
             .accessibilityLabel("Close")
         }
