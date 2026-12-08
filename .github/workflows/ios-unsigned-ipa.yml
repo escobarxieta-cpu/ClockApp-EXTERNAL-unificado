@@ -21,7 +21,10 @@ jobs:
           xcodebuild -version
 
       - name: Build for iOS device without code signing
+        id: build
+        continue-on-error: true
         run: |
+          set -o pipefail
           xcodebuild \
             -project ClockApp.xcodeproj \
             -scheme ClockApp \
@@ -32,9 +35,21 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGN_IDENTITY='' \
-            build
+            build 2>&1 | tee "$RUNNER_TEMP/build.log"
+
+      - name: Report build errors
+        if: steps.build.outcome == 'failure'
+        run: |
+          echo "=== ERRORES ==="
+          grep -E "(error:|fatal error:)" "$RUNNER_TEMP/build.log" | sort -u | head -10 | while IFS= read -r line; do
+            echo "::error title=XcodeBuild::$line"
+          done
+          echo "=== ULTIMAS 40 LINEAS ==="
+          tail -40 "$RUNNER_TEMP/build.log"
+          exit 1
 
       - name: Package unsigned IPA
+        if: steps.build.outcome == 'success'
         run: |
           APP_PATH="$RUNNER_TEMP/ClockAppDerivedData/Build/Products/Release-iphoneos/ClockApp.app"
           test -d "$APP_PATH"
@@ -44,6 +59,7 @@ jobs:
           /usr/bin/zip -qry "$GITHUB_WORKSPACE/ClockApp-unsigned.ipa" Payload
 
       - name: Upload IPA artifact
+        if: steps.build.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: ClockApp-unsigned-ipa
