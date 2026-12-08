@@ -11,13 +11,13 @@ struct StopwatchScreen: View {
 
     var body: some View {
         GeometryReader { geometry in
-            let dialDiameter = min(geometry.size.width - 64, geometry.size.height * 0.46)
+            let dialDiameter = min(geometry.size.width - 24, geometry.size.height * 0.50)
 
             VStack(spacing: 0) {
                 if isAnalogStyle {
                     analogStage(diameter: dialDiameter)
                 } else {
-                    digitalStage(height: geometry.size.height * 0.40)
+                    digitalStage(width: geometry.size.width, height: geometry.size.height * 0.44)
                     controls
                 }
 
@@ -51,11 +51,16 @@ struct StopwatchScreen: View {
         .preferredColorScheme(.dark)
     }
 
-    private func digitalStage(height: CGFloat) -> some View {
-        ZStack {
+    private func digitalStage(width: CGFloat, height: CGFloat) -> some View {
+        // El reloj digital ocupa el ancho completo: el tamano de la fuente se calcula
+        // a partir del ancho disponible para que "00:00.00" llene la pantalla.
+        let availableWidth = max(0, width - 24)
+        let fontSize = min(120, availableWidth / 4.05)
+
+        return ZStack {
             TimelineView(.periodic(from: .now, by: 0.01)) { context in
                 Text(formattedTime(elapsed(at: context.date)))
-                    .font(.system(size: 80, weight: .ultraLight, design: .rounded))
+                    .font(.system(size: fontSize, weight: .ultraLight, design: .rounded))
                     .monospacedDigit()
                     .lineLimit(1)
                     .minimumScaleFactor(0.62)
@@ -63,7 +68,7 @@ struct StopwatchScreen: View {
                     .accessibilityElement(children: .ignore)
                     .accessibilityLabel(Text("Elapsed time"))
             }
-            .padding(.horizontal, 28)
+            .padding(.horizontal, 12)
             .offset(y: 12)
         }
         .frame(maxWidth: .infinity)

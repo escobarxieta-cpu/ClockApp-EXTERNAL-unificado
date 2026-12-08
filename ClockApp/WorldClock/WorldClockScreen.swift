@@ -33,27 +33,32 @@ struct WorldClockScreen: View {
             .navigationBarTitleDisplayMode(.large)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    Button(isEditing ? "Done" : "Edit") {
+                    Button {
                         withAnimation { isEditing.toggle() }
+                    } label: {
+                        Text(isEditing ? "Done" : "Edit")
+                            .font(.system(size: 17, weight: .medium))
+                            .foregroundStyle(.white)
+                            .padding(.horizontal, 18)
+                            .padding(.vertical, 10)
+                            .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     }
-                    .font(.system(size: 16, weight: .medium))
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(Color(uiColor: .tertiarySystemFill), in: Capsule())
                     .disabled(selectedCityIDs.isEmpty)
                 }
+                .hideToolbarGlassBackground()
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         isShowingAddCity = true
                     } label: {
                         Image(systemName: "plus")
-                            .font(.system(size: 19, weight: .medium))
+                            .font(.system(size: 20, weight: .regular))
                             .foregroundStyle(.white)
                             .frame(width: 44, height: 44)
                             .background(Color(uiColor: .tertiarySystemFill), in: Circle())
                     }
                     .accessibilityLabel("Add City")
                 }
+                .hideToolbarGlassBackground()
             }
             .toolbarColorScheme(.dark, for: .navigationBar)
             .preferredColorScheme(.dark)
@@ -225,9 +230,23 @@ private struct WorldClockCityPicker: View {
                     }
                     .accessibilityLabel("Close")
                 }
+                .hideToolbarGlassBackground()
             }
         }
         .preferredColorScheme(.dark)
+    }
+}
+
+private extension ToolbarContent {
+    /// Quita el fondo de cristal que iOS 26 dibuja por defecto sobre los items del toolbar,
+    /// para que no aparezca duplicado junto al fondo propio (capsula / circulo).
+    @ToolbarContentBuilder
+    func hideToolbarGlassBackground() -> some ToolbarContent {
+        if #available(iOS 26.0, *) {
+            self.sharedBackgroundVisibility(.hidden)
+        } else {
+            self
+        }
     }
 }
 
