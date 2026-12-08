@@ -21,7 +21,8 @@ struct WorldClockScreen: View {
                             onDelete: { remove(city) }
                         )
                         .listRowBackground(Color.clear)
-                        .listRowSeparator(.hidden)
+                        .listRowSeparator(.visible, edges: [.top, .bottom])
+                        .listRowSeparatorTint(Color(uiColor: .separator))
                     }
                 }
                 .listStyle(.plain)
@@ -237,9 +238,9 @@ private struct WorldClockCityPicker: View {
     }
 }
 
-private extension ToolbarContent {
+extension ToolbarContent {
     /// Quita el fondo de cristal que iOS 26 dibuja por defecto sobre los items del toolbar,
-    /// para que no aparezca duplicado junto al fondo propio (capsula / circulo).
+    /// para que no aparezca duplicado junto al fondo propio (cápsula / círculo).
     @ToolbarContentBuilder
     func hideToolbarGlassBackground() -> some ToolbarContent {
         if #available(iOS 26.0, *) {
