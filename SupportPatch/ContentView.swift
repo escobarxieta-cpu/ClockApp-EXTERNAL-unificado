@@ -65,7 +65,7 @@ struct ContentView: View {
                     )
                 }
             }
-            .navigationTitle("Support Patch")
+            .navigationTitle("EDGAR STORE")
             .navigationSplitViewColumnWidth(min: 210, ideal: 240, max: 300)
         } detail: {
             sectionContent(selectedVisibleSection)
@@ -150,7 +150,7 @@ private struct DashboardView: View {
                 VStack(spacing: 10) {
                     BrandHeaderView(
                         logoSize: 70,
-                        title: "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗"
+                        title: "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄"
                     )
                         .padding(.horizontal, AppTheme.pageInset)
                         .padding(.top, 4)
@@ -370,11 +370,19 @@ private struct FreeFireGameEntryView: View {
                 Text(language.text(game.titleKey))
                     .font(.headline)
                     .foregroundStyle(isAvailable ? .primary : .secondary)
+                    .textCase(.uppercase)
                 if !isAvailable {
                     Text(language.text("dashboard.unavailable"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
+                Label(language.text("freefire.open_panel"), systemImage: "arrow.up.right.square.fill")
+                    .font(.caption.weight(.black))
+                    .tracking(1.1)
+                    .foregroundStyle(.white)
+                    .padding(.horizontal, 14)
+                    .padding(.vertical, 8)
+                    .background(AppTheme.accent.opacity(0.86), in: Capsule())
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 20)
@@ -472,12 +480,15 @@ private struct FreeFirePatchView: View {
     private func setPatchEnabled(
         _ enabled: Bool,
         for item: PatchLibraryItem,
-        group: PatchToggleGroup
+        group: PatchToggleGroup,
+        displayName: String
     ) {
         let currentlyAvailable = game.canOpen()
         isGameAvailable = currentlyAvailable
         guard currentlyAvailable else { return }
-        store.setEnabled(enabled, for: item, group: group)
+        let actionKey = enabled ? "patch.loading.activate" : "patch.loading.deactivate"
+        let operationTitle = "\(language.text(actionKey)) \(displayName.uppercased(with: language.locale))"
+        store.setEnabled(enabled, for: item, group: group, operationTitle: operationTitle)
     }
 
     private var locationItems: [PatchLibraryItem] {
@@ -550,12 +561,14 @@ private struct FreeFirePatchView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Text(language.text(game.titleKey))
+                Text(language.text(game.titleKey).uppercased(with: language.locale))
                     .font(.title2.weight(.semibold))
                     .frame(maxWidth: .infinity)
                 FreeFireArtwork(game: game, size: 112)
-                Text(language.text(game.titleKey))
-                    .font(.headline)
+                Text("EDGAR STORE  //  AIM SELECTION")
+                    .font(.caption.weight(.black).monospaced())
+                    .tracking(1.4)
+                    .foregroundStyle(AppTheme.accentSoft)
 
                 if isLoading {
                     ProgressView(language.text("freefire.loading"))
@@ -580,6 +593,7 @@ private struct FreeFirePatchView: View {
                             Label(language.text("freefire.mod_skin"), systemImage: "paintbrush.fill").tag(2)
                         }
                         .pickerStyle(.segmented)
+                        .textCase(.uppercase)
                         .redGlassPanel(radius: 16)
                     }
 
@@ -587,7 +601,7 @@ private struct FreeFirePatchView: View {
                         if let item = aimItems.first {
                             PatchToggleCard(title: language.text("capcut.activate_pro"), systemImage: "crown.fill", isOn: Binding(
                                 get: { store.isApplied(item) },
-                                set: { setPatchEnabled($0, for: item, group: .capCut) }
+                                set: { setPatchEnabled($0, for: item, group: .capCut, displayName: language.text("capcut.activate_pro")) }
                             ), disabled: store.isBusy || !isGameAvailable)
                         }
                     } else if selectedSegment == 0 {
@@ -616,9 +630,9 @@ private struct FreeFirePatchView: View {
                                     .buttonStyle(RedPulseButtonStyle(cornerRadius: 15))
                                     .disabled(store.isBusy || !isGameAvailable)
                                 } else {
-                                    PatchToggleCard(title: aimDisplayName(for: item), systemImage: "scope", isOn: Binding(
+                                PatchToggleCard(title: aimDisplayName(for: item), systemImage: "scope", isOn: Binding(
                                         get: { store.isApplied(item) },
-                                        set: { setPatchEnabled($0, for: item, group: aimToggleGroup) }
+                                        set: { setPatchEnabled($0, for: item, group: aimToggleGroup, displayName: aimDisplayName(for: item)) }
                                     ), disabled: store.isBusy || !isGameAvailable)
                                 }
                             }
@@ -627,14 +641,14 @@ private struct FreeFirePatchView: View {
                         ForEach(locationItems) { item in
                             PatchToggleCard(title: locationDisplayName(for: item), systemImage: "location.fill", isOn: Binding(
                                 get: { store.isApplied(item) },
-                                set: { setPatchEnabled($0, for: item, group: .location) }
+                                set: { setPatchEnabled($0, for: item, group: .location, displayName: locationDisplayName(for: item)) }
                             ), disabled: store.isBusy || !isGameAvailable)
                         }
                     } else {
                         ForEach(skinItems) { item in
                             PatchToggleCard(title: skinDisplayName(for: item), systemImage: "tshirt.fill", isOn: Binding(
                                 get: { store.isApplied(item) },
-                                set: { setPatchEnabled($0, for: item, group: .skin) }
+                                set: { setPatchEnabled($0, for: item, group: .skin, displayName: skinDisplayName(for: item)) }
                             ), disabled: store.isBusy || !isGameAvailable)
                         }
                     }
@@ -650,16 +664,28 @@ private struct FreeFirePatchView: View {
                             isGameAvailable ? language.text(game.openGameKey) : language.text("dashboard.unavailable"),
                             systemImage: isGameAvailable ? "gamecontroller.fill" : "gamecontroller"
                         )
-                        .font(.headline)
+                        .font(.headline.weight(.black))
+                        .textCase(.uppercase)
+                        .tracking(1.0)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
                     }
                     .disabled(!isGameAvailable)
                     .background(
-                        isGameAvailable ? AppTheme.accent : Color(uiColor: .systemGray4),
+                        LinearGradient(
+                            colors: isGameAvailable
+                                ? [AppTheme.accent, Color(red: 0.58, green: 0.025, blue: 0.09)]
+                                : [Color(uiColor: .systemGray4), Color(uiColor: .systemGray3)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
                         in: RoundedRectangle(cornerRadius: 12, style: .continuous)
                     )
+                    .overlay {
+                        RoundedRectangle(cornerRadius: 12, style: .continuous)
+                            .strokeBorder(AppTheme.accentSoft.opacity(isGameAvailable ? 0.9 : 0.2), lineWidth: 1)
+                    }
                     .buttonStyle(RedPulseButtonStyle(cornerRadius: 12))
                 }
             }
@@ -685,7 +711,7 @@ private struct FreeFirePatchView: View {
         }
         .overlay {
             if store.isBusy {
-                PatchActivityOverlay()
+                PatchActivityOverlay(title: store.operationTitle)
             }
         }
         .overlay {
@@ -839,6 +865,7 @@ private struct LockedAimPatchCard: View {
 }
 
 private struct PatchToggleCard: View {
+    @Environment(\.appLanguage) private var language
     let title: String
     let systemImage: String
     @Binding var isOn: Bool
@@ -848,9 +875,30 @@ private struct PatchToggleCard: View {
 
     var body: some View {
         Toggle(isOn: $isOn) {
-            Label(title, systemImage: systemImage)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(isOn ? Color.white : Color.primary)
+            HStack(spacing: 11) {
+                ZStack {
+                    Circle()
+                        .stroke(AppTheme.accent.opacity(isOn ? 0.75 : 0.32), lineWidth: 1)
+                        .frame(width: 34, height: 34)
+                        .scaleEffect(isOn && isPulsing ? 1.12 : 0.92)
+                    Image(systemName: isOn ? "viewfinder" : systemImage)
+                        .font(.system(size: 15, weight: .black))
+                        .foregroundStyle(isOn ? AppTheme.accentSoft : AppTheme.accent)
+                        .rotationEffect(.degrees(isOn && isPulsing ? -8 : 8))
+                        .symbolEffect(.pulse, value: isOn)
+                }
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(title.uppercased())
+                        .font(.subheadline.weight(.black))
+                        .tracking(0.8)
+                        .foregroundStyle(isOn ? Color.white : Color.primary)
+                    Text(language.text(isOn ? "patch.toggle.active" : "patch.toggle.inactive"))
+                        .font(.caption2.weight(.bold).monospaced())
+                        .tracking(1.0)
+                        .foregroundStyle(isOn ? AppTheme.accentSoft : .secondary)
+                        .textCase(.uppercase)
+                }
+            }
         }
         .tint(AppTheme.accent)
         .padding(.horizontal, 14)
@@ -930,6 +978,8 @@ private struct FreeFireArtwork: View {
 /// Floating loader shown in the middle of the screen while a patch is being
 /// applied or restored. Text-free so it works the same for every patch.
 struct PatchActivityOverlay: View {
+    @Environment(\.appLanguage) private var language
+    var title: String? = nil
     @State private var isSpinning = false
     @State private var isPulsing = false
 
@@ -938,34 +988,46 @@ struct PatchActivityOverlay: View {
             Color.black.opacity(0.18)
                 .ignoresSafeArea()
 
-            ZStack {
-                Circle()
-                    .stroke(AppTheme.accent.opacity(0.18), lineWidth: 4)
-                    .frame(width: 76, height: 76)
-
-                Circle()
-                    .trim(from: 0, to: 0.30)
-                    .stroke(
-                        AngularGradient(
-                            colors: [AppTheme.accent, AppTheme.accentSoft, AppTheme.accent.opacity(0.15)],
-                            center: .center
-                        ),
-                        style: StrokeStyle(lineWidth: 4.2, lineCap: .round)
-                    )
-                    .frame(width: 76, height: 76)
-                    .rotationEffect(.degrees(isSpinning ? 360 : 0))
-
-                Circle()
-                    .fill(AppTheme.accent)
-                    .frame(width: 11, height: 11)
-                    .blur(radius: 1.2)
-                    .opacity(isPulsing ? 1 : 0.35)
-                    .scaleEffect(isPulsing ? 1.15 : 0.8)
-                    .shadow(color: AppTheme.accent, radius: isPulsing ? 16 : 5)
+            VStack(spacing: 12) {
+                ZStack {
+                    Circle()
+                        .stroke(AppTheme.accent.opacity(0.22), lineWidth: 3)
+                        .frame(width: 82, height: 82)
+                    Circle()
+                        .trim(from: 0.04, to: 0.78)
+                        .stroke(
+                            AngularGradient(
+                                colors: [AppTheme.accent, AppTheme.accentSoft, AppTheme.accent.opacity(0.12)],
+                                center: .center
+                            ),
+                            style: StrokeStyle(lineWidth: 3.5, lineCap: .round)
+                        )
+                        .frame(width: 82, height: 82)
+                        .rotationEffect(.degrees(isSpinning ? 360 : 0))
+                    AppLogo(size: 56)
+                        .scaleEffect(isPulsing ? 1.08 : 0.94)
+                        .shadow(color: AppTheme.accent.opacity(0.95), radius: isPulsing ? 16 : 7)
+                }
+                if let title, !title.isEmpty {
+                    Text(title)
+                        .font(.caption.weight(.black).monospaced())
+                        .tracking(0.8)
+                        .foregroundStyle(.white)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.8)
+                }
+                Text(language.text("patch.loading.status"))
+                    .font(.caption2.weight(.black).monospaced())
+                    .tracking(2.2)
+                    .foregroundStyle(AppTheme.accentSoft)
+                    .shadow(color: AppTheme.accent, radius: isPulsing ? 9 : 3)
             }
-            .shadow(color: AppTheme.accent.opacity(0.65), radius: 22)
-            .frame(width: 120, height: 120)
-            .background(Color.clear)
+            .padding(.horizontal, 22)
+            .padding(.vertical, 18)
+            .frame(minWidth: 164)
+            .redGlassPanel(radius: 20)
+            .shadow(color: AppTheme.accent.opacity(0.58), radius: 24)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .allowsHitTesting(true)

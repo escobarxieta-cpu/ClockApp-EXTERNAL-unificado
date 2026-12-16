@@ -255,7 +255,7 @@ struct AppLogo: View {
 
 struct BrandHeaderView: View {
     var logoSize: CGFloat = 70
-    var title: String = "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗"
+    var title: String = "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄"
     var subtitle: String? = nil
 
     var body: some View {
@@ -278,7 +278,7 @@ struct BrandHeaderView: View {
 }
 
 struct PulsingBrandTitle: View {
-    var title = "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗"
+    var title = "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄"
     @State private var isGlowing = false
 
     var body: some View {

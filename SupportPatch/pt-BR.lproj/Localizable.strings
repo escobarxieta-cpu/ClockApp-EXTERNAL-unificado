@@ -60,6 +60,12 @@
 "patch.error.wrong_password" = "Senha incorreta.";
 "patch.error.pairing_tunnel_required" = "No iOS 18.7.2–18.7.10 e iOS 27+, conecte o LocalDevVPN antes de aplicar ou restaurar um patch.";
 "patch.operation_in_progress" = "Processando patch…";
+"patch.loading.activate" = "ATIVANDO";
+"patch.loading.deactivate" = "DESATIVANDO";
+"patch.loading.status" = "CARREGANDO…";
+"patch.toggle.active" = "ATIVO";
+"patch.toggle.inactive" = "INATIVO";
+"freefire.open_panel" = "ABRIR PAINEL";
 "patch.error.pairing_file_missing" = "Não há arquivo de pareamento. Pareie este iPhone ou importe um arquivo primeiro.";
 "patch.error.pairing_file_import_required" = "O iOS 18.7.2–18.7.10 não oferece pareamento direto. Importe um arquivo de pareamento primeiro.";
 "patch.error.remote_target_missing" = "O arquivo ou diretório de destino não foi encontrado. Patches remotos só substituem arquivos existentes.";
@@ -107,7 +113,7 @@
 "onboarding.language_title" = "Escolha seu idioma";
 "onboarding.language_subtitle" = "Você pode alterar depois nas Configurações.";
 "onboarding.language_hint" = "Selecione um idioma para continuar.";
-"onboarding.welcome_title" = "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗";
+"onboarding.welcome_title" = "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄";
 "onboarding.welcome_message" = "Developer By blazed_x";
 "onboarding.welcome_badge" = "Identidade de projeto independente External";
 "onboarding.versions_title" = "Versões do iOS suportadas";

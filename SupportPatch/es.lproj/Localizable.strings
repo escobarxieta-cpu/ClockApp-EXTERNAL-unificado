@@ -60,6 +60,12 @@
 "patch.error.wrong_password" = "Contraseña incorrecta.";
 "patch.error.pairing_tunnel_required" = "En iOS 18.7.2–18.7.10 y iOS 27+, conecta LocalDevVPN antes de aplicar o restaurar un parche.";
 "patch.operation_in_progress" = "Procesando parche…";
+"patch.loading.activate" = "ACTIVANDO";
+"patch.loading.deactivate" = "DESACTIVANDO";
+"patch.loading.status" = "CARGANDO…";
+"patch.toggle.active" = "ACTIVO";
+"patch.toggle.inactive" = "INACTIVO";
+"freefire.open_panel" = "ABRIR PANEL";
 "patch.error.pairing_file_missing" = "No hay un archivo de emparejamiento. Empareja este iPhone o importa uno primero.";
 "patch.error.pairing_file_import_required" = "iOS 18.7.2–18.7.10 no admite el emparejamiento directo. Importa un archivo de emparejamiento primero.";
 "patch.error.remote_target_missing" = "No se encontró el archivo o la carpeta de destino. Los parches remotos solo reemplazan archivos existentes.";
@@ -107,7 +113,7 @@
 "onboarding.language_title" = "Elige tu idioma";
 "onboarding.language_subtitle" = "Puedes cambiarlo más tarde en Configuración.";
 "onboarding.language_hint" = "Selecciona un idioma para continuar.";
-"onboarding.welcome_title" = "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗";
+"onboarding.welcome_title" = "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄";
 "onboarding.welcome_message" = "Developer By blazed_x";
 "onboarding.welcome_badge" = "Identidad de proyecto independiente External";
 "onboarding.versions_title" = "Versiones de iOS compatibles";
@@ -185,7 +191,7 @@
 "dashboard.app_missing_message" = "Instala la app en este dispositivo para abrir sus parches.";
 
 "license.login.title" = "Activar licencia";
-"license.login.description" = "Pega la clave de licencia de KeyAuth para continuar.";
+"license.login.description" = "Pega la clave de licencia de Edgar Store para continuar.";
 "license.login.placeholder" = "Clave de licencia";
 "license.login.paste" = "Pegar clave del portapapeles";
 "license.login.activate" = "Validar licencia";

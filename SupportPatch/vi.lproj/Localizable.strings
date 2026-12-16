@@ -61,7 +61,7 @@
 "onboarding.language_title" = "Chọn ngôn ngữ";
 "onboarding.language_subtitle" = "Bạn có thể đổi lại trong Cài đặt.";
 "onboarding.language_hint" = "Chọn một ngôn ngữ để tiếp tục.";
-"onboarding.welcome_title" = "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗";
+"onboarding.welcome_title" = "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄";
 "onboarding.welcome_message" = "Developer By blazed_x";
 "onboarding.welcome_badge" = "Dự án độc lập External";
 "onboarding.versions_title" = "Phiên bản iOS được hỗ trợ";
@@ -229,6 +229,12 @@
 "patch.error.apply" = "Không thể áp dụng patch. Mọi file đã ghi trước đó đã được rollback.";
 "patch.error.pairing_tunnel_required" = "Trên iOS 18.7.2–18.7.10 và iOS 27+, hãy kết nối LocalDevVPN trước khi áp dụng hoặc khôi phục patch.";
 "patch.operation_in_progress" = "Đang xử lý patch…";
+"patch.loading.activate" = "ĐANG BẬT";
+"patch.loading.deactivate" = "ĐANG TẮT";
+"patch.loading.status" = "ĐANG TẢI…";
+"patch.toggle.active" = "ĐANG BẬT";
+"patch.toggle.inactive" = "CHỜ";
+"freefire.open_panel" = "MỞ BẢNG ĐIỀU KHIỂN";
 "patch.error.pairing_file_missing" = "Chưa có file pairing. Hãy ghép nối hoặc nhập file pairing trước.";
 "patch.error.pairing_file_import_required" = "iOS 18.7.2–18.7.10 không hỗ trợ pairing trực tiếp. Hãy nhập file pairing trước.";
 "patch.error.remote_target_missing" = "Không tìm thấy file đích hoặc thư mục cha. Remote patch chỉ thay file đã tồn tại.";

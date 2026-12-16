@@ -364,7 +364,7 @@ struct LicenseLoginView: View {
             FallingRedParticlesBackdrop().ignoresSafeArea()
             ScrollView {
                 VStack(spacing: 24) {
-                    BrandHeaderView(logoSize: 82, title: "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗")
+                    BrandHeaderView(logoSize: 82, title: "𝐄𝐃𝐆𝐀𝐑 𝐀𝐈𝐌")
                     VStack(alignment: .leading, spacing: 18) {
                         Label(language.text("license.login.title"), systemImage: "lock.shield.fill")
                             .font(.title3.weight(.bold))

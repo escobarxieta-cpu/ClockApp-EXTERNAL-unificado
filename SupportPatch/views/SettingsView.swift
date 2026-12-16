@@ -32,7 +32,7 @@ struct SettingsView: View {
                 Section {
                     BrandHeaderView(
                         logoSize: 70,
-                        title: "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗",
+                        title: "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄",
                         subtitle: language.text("common.version", appVersion)
                     )
                     .listRowBackground(Color.clear)

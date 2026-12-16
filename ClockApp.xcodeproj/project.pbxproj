@@ -563,6 +563,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ClockAppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "EDGAR STORE";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSAlarmKitUsageDescription = "ClockApp needs permission to schedule and deliver your alarms.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -612,6 +613,7 @@
 				);
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = ClockAppInfo.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "EDGAR STORE";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_NSAlarmKitUsageDescription = "ClockApp needs permission to schedule and deliver your alarms.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;

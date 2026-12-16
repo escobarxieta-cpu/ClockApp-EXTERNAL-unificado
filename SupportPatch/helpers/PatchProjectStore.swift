@@ -85,6 +85,7 @@ final class PatchProjectStore: ObservableObject {
     @Published private(set) var items: [PatchLibraryItem] = []
     @Published private(set) var appliedProjectIDs: Set<UUID> = []
     @Published private(set) var isBusy = false
+    @Published private(set) var operationTitle: String?
     @Published var passwordRequest: PatchPasswordRequest?
     @Published var alert: PatchStoreAlert?
     @Published var unlockErrorKey: String?
@@ -324,7 +325,12 @@ final class PatchProjectStore: ObservableObject {
         }
     }
 
-    func setEnabled(_ enabled: Bool, for item: PatchLibraryItem, group: PatchToggleGroup? = nil) {
+    func setEnabled(
+        _ enabled: Bool,
+        for item: PatchLibraryItem,
+        group: PatchToggleGroup? = nil,
+        operationTitle: String? = nil
+    ) {
         guard !isBusy else { return }
 
         let resolvedGroup = group ?? Self.group(for: item)
@@ -347,6 +353,7 @@ final class PatchProjectStore: ObservableObject {
 
             pendingAppliedID = item.id
             pendingRestoredIDs = Set(appliedSiblings.map(\.id))
+            self.operationTitle = operationTitle
 
             runOperation(successMessageKey: "patch.applied_message") {
                 for candidate in appliedSiblings {
@@ -362,6 +369,7 @@ final class PatchProjectStore: ObservableObject {
             }
         } else if let receipt = DevicePatchService.latestReceipt(projectID: item.id) {
             pendingRestoredIDs = [item.id]
+            self.operationTitle = operationTitle
             runOperation(successMessageKey: "patch.restored_message") {
                 try DevicePatchService.restore(receipt: receipt)
             }
@@ -511,10 +519,12 @@ final class PatchProjectStore: ObservableObject {
         default:
             alert = PatchStoreAlert(titleKey: "common.done", messageKey: successMessageKey)
         }
+        operationTitle = nil
     }
 
     private func failOperation(_ error: PatchPackageError) {
         isBusy = false
+        operationTitle = nil
         pendingAppliedID = nil
         pendingRestoredIDs = []
         present(error)

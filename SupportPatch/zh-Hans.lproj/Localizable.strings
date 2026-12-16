@@ -67,7 +67,7 @@
 "onboarding.language_title" = "选择语言";
 "onboarding.language_subtitle" = "之后可在设置中更改。";
 "onboarding.language_hint" = "选择一种语言以继续。";
-"onboarding.welcome_title" = "𝐄𝐗𝐓𝐄𝐑𝐍𝐀𝐋 𝐁𝐋𝐀𝐙𝐄𝐃 𝐗";
+"onboarding.welcome_title" = "𝐄𝐃𝐆𝐀𝐑 𝐒𝐓𝐎𝐑𝐄";
 "onboarding.welcome_message" = "Developer By blazed_x";
 "onboarding.welcome_badge" = "External 独立项目标识";
 "onboarding.versions_title" = "支持的 iOS 版本";
@@ -235,6 +235,12 @@
 "patch.error.apply" = "无法应用补丁。之前的所有写入均已回滚。";
 "patch.error.pairing_tunnel_required" = "在 iOS 18.7.2–18.7.10 和 iOS 27+ 上，应用或恢复补丁前请先连接 LocalDevVPN。";
 "patch.operation_in_progress" = "正在处理补丁…";
+"patch.loading.activate" = "正在启用";
+"patch.loading.deactivate" = "正在停用";
+"patch.loading.status" = "加载中…";
+"patch.toggle.active" = "已启用";
+"patch.toggle.inactive" = "待机";
+"freefire.open_panel" = "打开面板";
 "patch.error.pairing_file_missing" = "没有配对文件。请先配对此 iPhone 或导入配对文件。";
 "patch.error.pairing_file_import_required" = "iOS 18.7.2–18.7.10 不支持直接配对。请先导入配对文件。";
 "patch.error.remote_target_missing" = "未找到目标文件或父目录。远程补丁只替换已存在的文件。";
