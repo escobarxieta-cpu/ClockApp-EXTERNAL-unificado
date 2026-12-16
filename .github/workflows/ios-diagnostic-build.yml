@@ -1,0 +1,77 @@
+name: iOS Diagnostic Build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Compile ClockApp and capture diagnostics
+    runs-on: macos-15
+    timeout-minutes: 60
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Select available Xcode
+        run: |
+          echo "Available Xcode installations:"
+          ls -d /Applications/Xcode*.app || true
+          if [ -d /Applications/Xcode_26.2.app ]; then
+            sudo xcode-select -s /Applications/Xcode_26.2.app/Contents/Developer
+          fi
+          xcode-select -p
+          xcodebuild -version
+
+      - name: Verify project and Pose resources
+        run: |
+          test -d ClockApp.xcodeproj
+          for n in 01 02 03 04 05 06 07 08; do
+            test -s "SupportPatch/Assets.xcassets/Pose${n}.dataset/Pose${n}.bin"
+          done
+          xcodebuild -list -project ClockApp.xcodeproj
+
+      - name: Build unsigned iOS app and save full log
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project ClockApp.xcodeproj \
+            -scheme ClockApp \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/ClockAppDerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY='' \
+            build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Summarize build errors
+        if: always()
+        run: |
+          if [ -f "$RUNNER_TEMP/xcodebuild.log" ]; then
+            echo '### Xcode build diagnostics' >> "$GITHUB_STEP_SUMMARY"
+            if [ "${{ steps.build.outcome }}" = "success" ]; then
+              echo 'Build succeeded.' >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo 'Build failed. Extracted diagnostics:' >> "$GITHUB_STEP_SUMMARY"
+              grep -E '(error:|fatal error:|warning:)' "$RUNNER_TEMP/xcodebuild.log" | tail -100 >> "$GITHUB_STEP_SUMMARY" || true
+            fi
+          fi
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodebuild-diagnostics
+          path: ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Fail if build failed
+        if: steps.build.outcome == 'failure'
+        run: exit 1
