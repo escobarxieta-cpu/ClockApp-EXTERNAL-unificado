@@ -356,16 +356,36 @@ final class PatchProjectStore: ObservableObject {
             self.operationTitle = operationTitle
 
             runOperation(successMessageKey: "patch.applied_message") {
+                var restoredSiblings: [(PatchLibraryItem, PatchProject)] = []
                 for candidate in appliedSiblings {
                     if let receipt = DevicePatchService.latestReceipt(projectID: candidate.id) {
                         try DevicePatchService.restore(receipt: receipt)
+                        if let previousProject = candidate.project {
+                            restoredSiblings.append((candidate, previousProject))
+                        }
                     }
                 }
 
-                let project = item.summary.schemaVersion >= 2
-                    ? try PatchProjectLibrary.synchronizeWorkspace(item: item)
-                    : baseProject
-                _ = try DevicePatchService.apply(project: project)
+                do {
+                    let project = item.summary.schemaVersion >= 2
+                        ? try PatchProjectLibrary.synchronizeWorkspace(item: item)
+                        : baseProject
+                    _ = try DevicePatchService.apply(project: project)
+                } catch {
+                    // A failed switch must not leave the previously selected Aim
+                    // option silently disabled after its receipt was restored.
+                    for (sibling, previousProject) in restoredSiblings {
+                        do {
+                            let projectToRestore = sibling.summary.schemaVersion >= 2
+                                ? try PatchProjectLibrary.synchronizeWorkspace(item: sibling)
+                                : previousProject
+                            _ = try DevicePatchService.apply(project: projectToRestore)
+                        } catch {
+                            log("patch: failed to reapply previous option \(sibling.id.uuidString): \(error)")
+                        }
+                    }
+                    throw error
+                }
             }
         } else if let receipt = DevicePatchService.latestReceipt(projectID: item.id) {
             pendingRestoredIDs = [item.id]
@@ -527,6 +547,9 @@ final class PatchProjectStore: ObservableObject {
         operationTitle = nil
         pendingAppliedID = nil
         pendingRestoredIDs = []
+        // Transactions may have restored sibling receipts before failing. Re-read
+        // the journals so the UI never claims an option is active when it is not.
+        reload()
         present(error)
     }
 

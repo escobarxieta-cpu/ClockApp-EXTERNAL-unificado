@@ -241,6 +241,7 @@ enum PatchTransaction {
                 journalURL: journalURL
             )
         } catch {
+            log("patch: transaction write failed: \(error)")
             do {
                 try restoreRecords(
                     records,
@@ -252,7 +253,9 @@ enum PatchTransaction {
                 )
                 journal.status = .rolledBack
                 try writeJournal(journal, to: journalURL)
+                log("patch: transaction rollback completed")
             } catch {
+                log("patch: transaction rollback failed: \(error)")
                 // Preserve the prepared journal and backups for explicit recovery.
             }
             throw PatchPackageError.applyFailed
@@ -543,6 +546,8 @@ enum PatchTransaction {
         try handle.synchronize()
         try handle.close()
         guard rename(staging.path, target.path) == 0 else {
+            let renameError = errno
+            log("patch: atomic write rename failed errno=\(renameError) target=\(target.lastPathComponent)")
             throw PatchPackageError.applyFailed
         }
     }
