@@ -261,12 +261,7 @@ private extension FreeFireGame {
         switch self {
         case .max: return "FreeFireMax"
         case .regular: return "FreeFire"
-        case .capCut: return ""
-        }
-    }
-
-    var logoURL: String {
-        "https://play-lh.googleusercontent.com/M78HyakHaxKrjoeqYx41E9DXfVYYtx67nvc7Ks4G4zFQeaAJdGCi8gzzGSrHIwlrmnJS6zD9S4fAXqdEwfuHQAQ=w480-h960"
+        case .capCut: return "CapCutPro"
     }
 
     var aimProjectNames: [String] {
@@ -370,23 +365,20 @@ private struct FreeFireGameEntryView: View {
                 Text(language.text(game.titleKey))
                     .font(.headline)
                     .foregroundStyle(isAvailable ? .primary : .secondary)
-                    .textCase(.uppercase)
                 if !isAvailable {
                     Text(language.text("dashboard.unavailable"))
                         .font(.caption.weight(.semibold))
                         .foregroundStyle(.secondary)
                 }
-                Label(language.text("freefire.open_panel"), systemImage: "arrow.up.right.square.fill")
-                    .font(.caption.weight(.black))
-                    .tracking(1.1)
-                    .foregroundStyle(.white)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(AppTheme.accent.opacity(0.86), in: Capsule())
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 20)
             .background { SettingsOptionCardSurface(radius: 18) }
+            .overlay {
+                if game != .capCut {
+                    HackerLightningBorder(cornerRadius: 18)
+                }
+            }
             .opacity(isAvailable ? 1 : 0.7)
         }
         .buttonStyle(RedPulseButtonStyle(cornerRadius: 18))
@@ -561,7 +553,7 @@ private struct FreeFirePatchView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
-                Text(language.text(game.titleKey).uppercased(with: language.locale))
+                Text(language.text(game.titleKey))
                     .font(.title2.weight(.semibold))
                     .frame(maxWidth: .infinity)
                 FreeFireArtwork(game: game, size: 112)
@@ -629,11 +621,14 @@ private struct FreeFirePatchView: View {
                                     }
                                     .buttonStyle(RedPulseButtonStyle(cornerRadius: 15))
                                     .disabled(store.isBusy || !isGameAvailable)
+                                    .overlay {
+                                        HackerLightningBorder(cornerRadius: 15)
+                                    }
                                 } else {
-                                PatchToggleCard(title: aimDisplayName(for: item), systemImage: "scope", isOn: Binding(
+                                    PatchToggleCard(title: aimDisplayName(for: item), systemImage: "scope", isOn: Binding(
                                         get: { store.isApplied(item) },
                                         set: { setPatchEnabled($0, for: item, group: aimToggleGroup, displayName: aimDisplayName(for: item)) }
-                                    ), disabled: store.isBusy || !isGameAvailable)
+                                    ), disabled: store.isBusy || !isGameAvailable, showsLightning: true)
                                 }
                             }
                         }
@@ -665,26 +660,31 @@ private struct FreeFirePatchView: View {
                             systemImage: isGameAvailable ? "gamecontroller.fill" : "gamecontroller"
                         )
                         .font(.headline.weight(.black))
-                        .textCase(.uppercase)
                         .tracking(1.0)
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 14)
                     }
                     .disabled(!isGameAvailable)
-                    .background(
-                        LinearGradient(
-                            colors: isGameAvailable
-                                ? [AppTheme.accent, Color(red: 0.58, green: 0.025, blue: 0.09)]
-                                : [Color(uiColor: .systemGray4), Color(uiColor: .systemGray3)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        ),
-                        in: RoundedRectangle(cornerRadius: 12, style: .continuous)
-                    )
-                    .overlay {
+                    .background {
                         RoundedRectangle(cornerRadius: 12, style: .continuous)
-                            .strokeBorder(AppTheme.accentSoft.opacity(isGameAvailable ? 0.9 : 0.2), lineWidth: 1)
+                            .fill(
+                                LinearGradient(
+                                    colors: isGameAvailable
+                                        ? [Color.black, Color(red: 0.24, green: 0.015, blue: 0.045), Color.black]
+                                        : [Color(uiColor: .systemGray5), Color(uiColor: .systemGray4)],
+                                    startPoint: .topLeading,
+                                    endPoint: .bottomTrailing
+                                )
+                            )
+                    }
+                    .overlay {
+                        if isGameAvailable {
+                            HackerLightningBorder(cornerRadius: 12)
+                        } else {
+                            RoundedRectangle(cornerRadius: 12, style: .continuous)
+                                .strokeBorder(Color.gray.opacity(0.35), lineWidth: 1)
+                        }
                     }
                     .buttonStyle(RedPulseButtonStyle(cornerRadius: 12))
                 }
@@ -870,6 +870,7 @@ private struct PatchToggleCard: View {
     let systemImage: String
     @Binding var isOn: Bool
     var disabled = false
+    var showsLightning = false
 
     @State private var isPulsing = false
 
@@ -916,11 +917,15 @@ private struct PatchToggleCard: View {
                 )
         }
         .overlay {
-            RoundedRectangle(cornerRadius: 15, style: .continuous)
-                .strokeBorder(
-                    AppTheme.accent.opacity(isOn ? (isPulsing ? 1.0 : 0.55) : 0.34),
-                    lineWidth: isOn ? 1.4 : 1
-                )
+            if showsLightning {
+                HackerLightningBorder(cornerRadius: 15)
+            } else {
+                RoundedRectangle(cornerRadius: 15, style: .continuous)
+                    .strokeBorder(
+                        AppTheme.accent.opacity(isOn ? (isPulsing ? 1.0 : 0.55) : 0.34),
+                        lineWidth: isOn ? 1.4 : 1
+                    )
+            }
         }
         .shadow(
             color: AppTheme.accent.opacity(isOn ? (isPulsing ? 0.72 : 0.34) : 0.10),
@@ -943,15 +948,7 @@ private struct FreeFireArtwork: View {
 
     var body: some View {
         Group {
-            if game == .capCut, let logoURL = URL(string: game.logoURL) {
-                AsyncImage(url: logoURL) { phase in
-                    if let image = phase.image {
-                        image.resizable().scaledToFill()
-                    } else {
-                        fallbackArtwork
-                    }
-                }
-            } else if let image = UIImage(named: game.artworkName) {
+            if let image = UIImage(named: game.artworkName) {
                 Image(uiImage: image)
                     .resizable()
                     .scaledToFill()

@@ -24,8 +24,8 @@
 "update.agree" = "OK";
 "update.dismiss" = "Don't show again";
 "patch.error.wrong_password" = "Incorrect password.";
-"freefire.title" = "Free Fire Max";
-"freefire.title_regular" = "Free Fire";
+"freefire.title" = "FreeFire Max";
+"freefire.title_regular" = "FreeFire Normal";
 "freefire.notice_title" = "Notice";
 "freefire.notice_message" = "Enable Aim when you are in the game lobby. Location can be enabled before entering the game.";
 "freefire.notice_confirm" = "Got it";
@@ -53,8 +53,8 @@
 "freefire.location_main" = "Location";
 "freefire.aungs_white" = "Áiungs White";
 "freefire.empty_patch" = "No patch in this section";
-"freefire.open_game" = "Open Free Fire Max";
-"freefire.open_game_regular" = "Open Free Fire";
+"freefire.open_game" = "Open FreeFire Max";
+"freefire.open_game_regular" = "Open FreeFire Normal";
 
 "attribution.title" = "About Support Patch";
 "attribution.subtitle" = "Project information";
@@ -240,7 +240,6 @@
 "patch.loading.status" = "LOADING…";
 "patch.toggle.active" = "ACTIVE";
 "patch.toggle.inactive" = "STANDBY";
-"freefire.open_panel" = "OPEN PANEL";
 "patch.error.pairing_file_missing" = "No pairing file is available. Pair this iPhone or import a pairing file first.";
 "patch.error.pairing_file_import_required" = "iOS 18.7.2–18.7.10 does not support direct pairing. Import a pairing file first.";
 "patch.error.remote_target_missing" = "The target file or parent directory was not found. Remote patches only replace existing files.";

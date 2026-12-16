@@ -65,13 +65,12 @@
 "patch.loading.status" = "CARGANDO…";
 "patch.toggle.active" = "ACTIVO";
 "patch.toggle.inactive" = "INACTIVO";
-"freefire.open_panel" = "ABRIR PANEL";
 "patch.error.pairing_file_missing" = "No hay un archivo de emparejamiento. Empareja este iPhone o importa uno primero.";
 "patch.error.pairing_file_import_required" = "iOS 18.7.2–18.7.10 no admite el emparejamiento directo. Importa un archivo de emparejamiento primero.";
 "patch.error.remote_target_missing" = "No se encontró el archivo o la carpeta de destino. Los parches remotos solo reemplazan archivos existentes.";
 "patch.error.remote_replacement_failed" = "No se pudo reemplazar el archivo mediante el emparejamiento: %@";
-"freefire.title" = "Free Fire Max";
-"freefire.title_regular" = "Free Fire normal";
+"freefire.title" = "FreeFire Max";
+"freefire.title_regular" = "FreeFire Normal";
 "freefire.notice_title" = "Aviso";
 "freefire.notice_message" = "Activa la mira cuando estés en el vestíbulo del juego. La ubicación se puede activar antes de entrar.";
 "freefire.notice_confirm" = "Entendido";
@@ -99,8 +98,8 @@
 "freefire.blue_location" = "Ubicación azul";
 "freefire.location_main" = "Ubicación";
 "freefire.empty_patch" = "No hay parches en esta sección";
-"freefire.open_game" = "Abrir Free Fire Max";
-"freefire.open_game_regular" = "Abrir Free Fire";
+"freefire.open_game" = "Abrir FreeFire Max";
+"freefire.open_game_regular" = "Abrir FreeFire Normal";
 
 "attribution.title" = "Acerca de Support Patch";
 "attribution.subtitle" = "Información del proyecto";

@@ -163,6 +163,86 @@ struct RedPulseButtonStyle: ButtonStyle {
     }
 }
 
+struct HackerLightningBorder: View {
+    let cornerRadius: CGFloat
+
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var rotation = 0.0
+    @State private var flashes = false
+
+    var body: some View {
+        GeometryReader { proxy in
+            ZStack {
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .stroke(AppTheme.accent.opacity(0.48), lineWidth: 1)
+
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .trim(from: 0.03, to: 0.25)
+                    .stroke(
+                        AngularGradient(
+                            colors: [.clear, AppTheme.accent, .white, AppTheme.accent, .clear],
+                            center: .center
+                        ),
+                        style: StrokeStyle(lineWidth: 2, lineCap: .round)
+                    )
+                    .rotationEffect(.degrees(rotation))
+                    .shadow(color: AppTheme.accent.opacity(0.9), radius: 5)
+
+                ForEach(0..<4, id: \.self) { index in
+                    HackerLightningBolt()
+                        .fill(
+                            LinearGradient(
+                                colors: [.white, AppTheme.accent, AppTheme.accent.opacity(0.08)],
+                                startPoint: .top,
+                                endPoint: .bottom
+                            )
+                        )
+                        .frame(width: 9, height: 14)
+                        .rotationEffect(.degrees(Double(index) * 90))
+                        .position(boltPosition(index: index, size: proxy.size))
+                        .opacity(reduceMotion ? 0.78 : (index.isMultiple(of: 2) == flashes ? 1.0 : 0.24))
+                        .shadow(color: AppTheme.accent, radius: 4)
+                }
+            }
+            .frame(width: proxy.size.width, height: proxy.size.height)
+        }
+        .onAppear {
+            guard !reduceMotion else { return }
+            withAnimation(.linear(duration: 1.8).repeatForever(autoreverses: false)) {
+                rotation = 360
+            }
+            withAnimation(.easeInOut(duration: 0.2).repeatForever(autoreverses: true)) {
+                flashes = true
+            }
+        }
+        .allowsHitTesting(false)
+        .accessibilityHidden(true)
+    }
+
+    private func boltPosition(index: Int, size: CGSize) -> CGPoint {
+        switch index {
+        case 0: return CGPoint(x: size.width * 0.22, y: 1)
+        case 1: return CGPoint(x: size.width - 1, y: size.height * 0.28)
+        case 2: return CGPoint(x: size.width * 0.78, y: size.height - 1)
+        default: return CGPoint(x: 1, y: size.height * 0.72)
+        }
+    }
+}
+
+private struct HackerLightningBolt: Shape {
+    func path(in rect: CGRect) -> Path {
+        var path = Path()
+        path.move(to: CGPoint(x: rect.width * 0.58, y: rect.minY))
+        path.addLine(to: CGPoint(x: rect.width * 0.18, y: rect.height * 0.52))
+        path.addLine(to: CGPoint(x: rect.width * 0.48, y: rect.height * 0.52))
+        path.addLine(to: CGPoint(x: rect.width * 0.34, y: rect.maxY))
+        path.addLine(to: CGPoint(x: rect.width * 0.86, y: rect.height * 0.34))
+        path.addLine(to: CGPoint(x: rect.width * 0.55, y: rect.height * 0.34))
+        path.closeSubpath()
+        return path
+    }
+}
+
 struct AppRowIcon: View {
     let systemName: String
     var tint: Color = AppTheme.accent

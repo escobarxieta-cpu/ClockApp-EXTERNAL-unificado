@@ -23,8 +23,8 @@
 "update.agree" = "同意";
 "update.dismiss" = "不再显示";
 "patch.error.wrong_password" = "密码错误。";
-"freefire.title" = "Free Fire Max";
-"freefire.title_regular" = "普通 Free Fire";
+"freefire.title" = "FreeFire Max";
+"freefire.title_regular" = "FreeFire Normal";
 "freefire.notice_title" = "注意";
 "freefire.notice_message" = "请在游戏大厅开启瞄准功能。定位功能可以在进入游戏前开启。";
 "freefire.notice_confirm" = "知道了";
@@ -53,8 +53,8 @@
 "freefire.location_main" = "定位";
 "freefire.aungs_white" = "白色 Áiungs";
 "freefire.empty_patch" = "此部分暂无补丁";
-"freefire.open_game" = "打开 Free Fire Max";
-"freefire.open_game_regular" = "打开普通 Free Fire";
+"freefire.open_game" = "打开 FreeFire Max";
+"freefire.open_game_regular" = "打开 FreeFire Normal";
 
 "attribution.title" = "关于 Support Patch";
 "attribution.subtitle" = "项目信息";
@@ -240,7 +240,6 @@
 "patch.loading.status" = "加载中…";
 "patch.toggle.active" = "已启用";
 "patch.toggle.inactive" = "待机";
-"freefire.open_panel" = "打开面板";
 "patch.error.pairing_file_missing" = "没有配对文件。请先配对此 iPhone 或导入配对文件。";
 "patch.error.pairing_file_import_required" = "iOS 18.7.2–18.7.10 不支持直接配对。请先导入配对文件。";
 "patch.error.remote_target_missing" = "未找到目标文件或父目录。远程补丁只替换已存在的文件。";

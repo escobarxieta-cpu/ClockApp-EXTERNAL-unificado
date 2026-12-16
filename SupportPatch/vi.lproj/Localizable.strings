@@ -18,8 +18,8 @@
 "update.agree" = "Đồng ý";
 "update.dismiss" = "Không hiển thị lại";
 "patch.error.wrong_password" = "Sai mật khẩu.";
-"freefire.title" = "Free Fire Max";
-"freefire.title_regular" = "Free Fire Thường";
+"freefire.title" = "FreeFire Max";
+"freefire.title_regular" = "FreeFire Normal";
 "freefire.notice_title" = "Chú Ý";
 "freefire.notice_message" = "Aim Thì Anh Em Lên Khi Ở Sảnh Game Nhé, Còn Định Vị Có thể Bật Trước Khi Vào";
 "freefire.notice_confirm" = "Đã hiểu";
@@ -47,8 +47,8 @@
 "freefire.location_main" = "Định Vị";
 "freefire.aungs_white" = "Áiungs Trắng";
 "freefire.empty_patch" = "Chưa có patch trong mục này";
-"freefire.open_game" = "Mở Free Fire Max";
-"freefire.open_game_regular" = "Mở Free Fire Thường";
+"freefire.open_game" = "Mở FreeFire Max";
+"freefire.open_game_regular" = "Mở FreeFire Normal";
 
 "attribution.title" = "Giới thiệu Support Patch";
 "attribution.subtitle" = "Thông tin dự án";
@@ -234,7 +234,6 @@
 "patch.loading.status" = "ĐANG TẢI…";
 "patch.toggle.active" = "ĐANG BẬT";
 "patch.toggle.inactive" = "CHỜ";
-"freefire.open_panel" = "MỞ BẢNG ĐIỀU KHIỂN";
 "patch.error.pairing_file_missing" = "Chưa có file pairing. Hãy ghép nối hoặc nhập file pairing trước.";
 "patch.error.pairing_file_import_required" = "iOS 18.7.2–18.7.10 không hỗ trợ pairing trực tiếp. Hãy nhập file pairing trước.";
 "patch.error.remote_target_missing" = "Không tìm thấy file đích hoặc thư mục cha. Remote patch chỉ thay file đã tồn tại.";
