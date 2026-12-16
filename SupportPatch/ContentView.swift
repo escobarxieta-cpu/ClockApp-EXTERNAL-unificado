@@ -262,6 +262,7 @@ private extension FreeFireGame {
         case .max: return "FreeFireMax"
         case .regular: return "FreeFire"
         case .capCut: return "CapCutPro"
+        }
     }
 
     var aimProjectNames: [String] {
