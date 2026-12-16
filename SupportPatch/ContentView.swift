@@ -885,7 +885,6 @@ private struct PatchToggleCard: View {
                         .font(.system(size: 15, weight: .black))
                         .foregroundStyle(isOn ? AppTheme.accentSoft : AppTheme.accent)
                         .rotationEffect(.degrees(isOn && isPulsing ? -8 : 8))
-                        .symbolEffect(.pulse, value: isOn)
                 }
                 VStack(alignment: .leading, spacing: 4) {
                     Text(title.uppercased())
