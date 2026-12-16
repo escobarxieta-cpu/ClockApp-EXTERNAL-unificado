@@ -41,6 +41,9 @@ enum ContainerStore {
     private static var shouldUseBadQuery: Bool {
         !shouldUseWorseQuery && ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 26
     }
+    static var requiresPerContainerGrant: Bool {
+        shouldUseBadQuery || shouldUseWorseQuery
+    }
     static var shouldUseWorseQuery: Bool {
         let v = AppInfo.versionTuple
         return ExploitSupportPolicy.usesWorseQuery(

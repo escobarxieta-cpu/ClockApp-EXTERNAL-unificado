@@ -231,8 +231,10 @@
 "patch.error.replacement_required" = "保存前，请为每个目标路径选择替换文件。";
 "patch.error.keychain" = "无法安全保存或读取已记住的解锁密钥。";
 "patch.error.app_unavailable" = "未安装应用 bundle %@，或无法打开该应用。未更改任何补丁文件。";
+"patch.error.container_access" = "无法获得 %@ 的写入权限。没有更改任何文件；请检查会话日志和设备支持/设置。";
 "patch.error.symlink" = "补丁目标路径不能经过符号链接。";
 "patch.error.apply" = "无法应用补丁。之前的所有写入均已回滚。";
+"patch.error.apply_detail" = "补丁写入失败（%@）。请前往设置 > 会话日志查看设备诊断。";
 "patch.error.pairing_tunnel_required" = "在 iOS 18.7.2–18.7.10 和 iOS 27+ 上，应用或恢复补丁前请先连接 LocalDevVPN。";
 "patch.operation_in_progress" = "正在处理补丁…";
 "patch.loading.activate" = "正在启用";

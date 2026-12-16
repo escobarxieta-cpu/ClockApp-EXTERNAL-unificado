@@ -222,6 +222,7 @@ enum PatchTransaction {
             }
             for (index, resolved) in resolvedRules.enumerated() {
                 try beforeWrite?(index)
+                log("patch: writing bundle=\(resolved.rule.bundleID) path=\(resolved.rule.relativePath)")
                 try atomicWrite(
                     resolved.rule.replacementData,
                     to: resolved.target,
@@ -230,7 +231,9 @@ enum PatchTransaction {
                 )
                 let writtenSize = (try? resolved.target.resourceValues(forKeys: [.fileSizeKey]).fileSize) ?? -1
                 guard writtenSize == resolved.rule.replacementData.count else {
-                    throw PatchPackageError.applyFailed
+                    throw PatchPackageError.applyFailedDetail(
+                        "written size mismatch expected=\(resolved.rule.replacementData.count) actual=\(writtenSize)"
+                    )
                 }
             }
             journal.status = .applied
@@ -242,6 +245,8 @@ enum PatchTransaction {
             )
         } catch {
             log("patch: transaction write failed: \(error)")
+            let writeDiagnostic = diagnostic(for: error)
+            var rollbackDiagnostic = "completed"
             do {
                 try restoreRecords(
                     records,
@@ -256,9 +261,12 @@ enum PatchTransaction {
                 log("patch: transaction rollback completed")
             } catch {
                 log("patch: transaction rollback failed: \(error)")
+                rollbackDiagnostic = "failed: \(diagnostic(for: error))"
                 // Preserve the prepared journal and backups for explicit recovery.
             }
-            throw PatchPackageError.applyFailed
+            throw PatchPackageError.applyFailedDetail(
+                "\(writeDiagnostic); rollback \(rollbackDiagnostic)"
+            )
         }
     }
 
@@ -539,7 +547,7 @@ enum PatchTransaction {
             if let protection = current[.protectionKey] { attributes[.protectionKey] = protection }
         }
         guard fileManager.createFile(atPath: staging.path, contents: data, attributes: attributes) else {
-            throw PatchPackageError.applyFailed
+            throw PatchPackageError.applyFailedDetail("create staging file failed errno=\(errno)")
         }
         defer { try? fileManager.removeItem(at: staging) }
         let handle = try FileHandle(forWritingTo: staging)
@@ -548,7 +556,7 @@ enum PatchTransaction {
         guard rename(staging.path, target.path) == 0 else {
             let renameError = errno
             log("patch: atomic write rename failed errno=\(renameError) target=\(target.lastPathComponent)")
-            throw PatchPackageError.applyFailed
+            throw PatchPackageError.applyFailedDetail("atomic rename failed errno=\(renameError)")
         }
     }
 
@@ -611,5 +619,13 @@ enum PatchTransaction {
             if digest(Data(stripped.utf8)) == expected { return true }
         }
         return false
+    }
+
+    private static func diagnostic(for error: Error) -> String {
+        if case PatchPackageError.applyFailedDetail(let detail) = error {
+            return detail
+        }
+        let nativeError = error as NSError
+        return "\(nativeError.domain) code=\(nativeError.code)"
     }
 }

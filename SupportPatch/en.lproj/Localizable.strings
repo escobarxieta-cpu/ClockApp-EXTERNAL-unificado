@@ -231,8 +231,10 @@
 "patch.error.replacement_required" = "Choose a replacement file for every target path before saving.";
 "patch.error.keychain" = "The remembered unlock key could not be saved or read securely.";
 "patch.error.app_unavailable" = "The app bundle %@ is not installed or cannot be opened. No patch files were changed.";
+"patch.error.container_access" = "No write-access grant for %@. No patch files were changed; check Session Logs and device support/setup.";
 "patch.error.symlink" = "Patch targets cannot pass through symbolic links.";
 "patch.error.apply" = "The patch could not be applied. Any earlier writes were rolled back.";
+"patch.error.apply_detail" = "Patch write failed (%@). Check Settings > Session Logs for the device diagnostic.";
 "patch.error.pairing_tunnel_required" = "On iOS 18.7.2–18.7.10 and iOS 27+, connect LocalDevVPN before applying or restoring a patch.";
 "patch.operation_in_progress" = "Processing patch…";
 "patch.loading.activate" = "ACTIVATING";

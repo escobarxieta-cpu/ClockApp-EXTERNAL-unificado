@@ -145,8 +145,10 @@ enum PatchPackageError: Error, Equatable {
     case invalidProject
     case keychainFailed
     case targetAppUnavailable(String)
+    case containerAccessUnavailable(String)
     case symbolicLinkUnsupported
     case applyFailed
+    case applyFailedDetail(String)
     case restoreFailed
     case invalidImportLink
     case remoteImportFailed
@@ -165,8 +167,10 @@ extension PatchPackageError: LocalizedError {
         case .invalidProject: return "patch.error.invalid_project"
         case .keychainFailed: return "patch.error.keychain"
         case .targetAppUnavailable: return "patch.error.app_unavailable"
+        case .containerAccessUnavailable: return "patch.error.container_access"
         case .symbolicLinkUnsupported: return "patch.error.symlink"
         case .applyFailed: return "patch.error.apply"
+        case .applyFailedDetail: return "patch.error.apply_detail"
         case .restoreFailed: return "patch.error.restore"
         case .invalidImportLink: return "patch.error.invalid_import_link"
         case .remoteImportFailed: return "patch.error.remote_import"
@@ -184,6 +188,12 @@ extension PatchPackageError: LocalizedError {
     var localizationArgument: String? {
         if case .targetAppUnavailable(let bundleID) = self {
             return bundleID
+        }
+        if case .containerAccessUnavailable(let diagnostic) = self {
+            return diagnostic
+        }
+        if case .applyFailedDetail(let detail) = self {
+            return detail
         }
         return nil
     }

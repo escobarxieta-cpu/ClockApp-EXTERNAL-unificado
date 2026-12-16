@@ -71,6 +71,10 @@ enum DevicePatchService {
             let handle = ContainerStore.grantContainerAccess(path)
             if handle >= 0 {
                 handles.append(handle)
+            } else if ContainerStore.requiresPerContainerGrant && !KernelExploit.hasSandboxAccess() {
+                let diagnostic = "\(bundleID), grant=\(handle), iOS=\(AppInfo.osVersion)"
+                log("patch: required container access unavailable \(diagnostic)")
+                throw PatchPackageError.containerAccessUnavailable(diagnostic)
             }
             roots[bundleID] = PatchPathValidator.canonicalFileURL(URL(fileURLWithPath: path, isDirectory: true))
         }
