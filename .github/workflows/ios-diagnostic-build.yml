@@ -9,7 +9,7 @@ permissions:
 jobs:
   build:
     name: Compile ClockApp and capture diagnostics
-    runs-on: macos-15
+    runs-on: macos-26-intel
     timeout-minutes: 60
     steps:
       - name: Check out source
